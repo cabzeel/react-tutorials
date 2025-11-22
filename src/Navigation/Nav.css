@@ -1,0 +1,28 @@
+nav {
+  display: flex;
+  border-bottom: 2px solid #f3f3f3;
+  align-items: center;
+  justify-content: space-around;
+  padding: 20px;
+  z-index: 999;
+  margin: 2rem;
+}
+
+input {
+  border: none;
+  padding: 12px 20px;
+  outline: none;
+  margin-right: 20px;
+  border-radius: 5px;
+  background-color: #f7f6f6;
+  width: 14rem;
+  position: relative;
+}
+
+.nav-icons {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: 1rem;
+  color: #181717;
+}
+

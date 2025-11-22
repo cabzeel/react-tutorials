@@ -1,0 +1,11 @@
+.color-title {
+  margin-top: 20px;
+}
+
+.all {
+  background: linear-gradient(to right, green, red, black, blue, white);
+}
+
+.white {
+  background: #f2f2f2;
+}
