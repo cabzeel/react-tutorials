@@ -10,13 +10,11 @@ const Recommended = () => {
       <div>
         <h2 className='recommended-title'>Recommended</h2>
         <div className="recommended-flex">
-          <Button onClick={handleBtnClick} 
-            value='All'
-          />
-          <button onClick={handleBtnClick} className='btn'>Nike</button>
-          <button onClick={handleBtnClick} className='btn'>Adidas</button>
-          <button onClick={handleBtnClick} className='btn'>Puma</button>
-          <button onClick={handleBtnClick} className='btn'>Vans</button>
+        <button className='btn'>All</button>
+          <Button handleBtnClick={handleBtnClick} value='Nike' title="Nike" />
+          <Button handleBtnClick={handleBtnClick} value='Adidas'  title="Adidas"/>
+          <Button handleBtnClick={handleBtnClick} value='Puma' title="Puma" />
+          <Button handleBtnClick={handleBtnClick} value='Vans'  title="Vams"/>
         </div>
       </div>
     </>

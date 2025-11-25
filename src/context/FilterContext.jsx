@@ -6,15 +6,15 @@ export const FilterContext = createContext();
 
 export const FilterProvider = ({children}) => {
   const [selectedCategory, setSelectedCategory] = useState(null);
-  //input filter
+//input filter
   const [query, setQuery] = useState('');
   const handleInputChange = (e) => {
     setQuery(e.target.value)
   };
-//radio filter
   const filteredItems = Products.filter((product) => (
-    product.title.toLocaleLowerCase().indexOf(query.toLocaleLowerCase() !== -1
-  )))
+    product.title.toLocaleLowerCase().indexOf(query.toLocaleLowerCase()) !== -1
+  ))
+// radio filter
   const handleRadioChange = (e) => setSelectedCategory(e.target.value);
 //buttons filter
   const handleBtnClick = (e) => setSelectedCategory(e.target.value);
