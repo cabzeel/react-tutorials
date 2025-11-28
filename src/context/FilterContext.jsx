@@ -1,11 +1,16 @@
 import { useState, createContext } from "react";
 import Products from '../constants/data'
 import Card from "../components/Card";
+import { useMediaQuery } from "react-responsive";
 
 export const FilterContext = createContext();
 
 export const FilterProvider = ({children}) => {
   const [selectedCategory, setSelectedCategory] = useState(null);
+  const isMobile = useMediaQuery({query: '(max-width: 768px)'});
+
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
 //input filter
   const [query, setQuery] = useState('');
   const handleInputChange = (e) => {
@@ -15,7 +20,13 @@ export const FilterProvider = ({children}) => {
     product.title.toLocaleLowerCase().indexOf(query.toLocaleLowerCase()) !== -1
   ))
 // radio filter
-  const handleRadioChange = (e) => setSelectedCategory(e.target.value);
+  const handleRadioChange = (e) => {
+
+ 
+    if(isMobile) setSidebarOpen(false);
+    setSelectedCategory(e.target.value);
+
+  }
 //buttons filter
   const handleBtnClick = (e) => setSelectedCategory(e.target.value);
 
@@ -51,7 +62,7 @@ export const FilterProvider = ({children}) => {
   const result = filteredData(Products, selectedCategory, query);
 
   return (
-    <FilterContext.Provider value={{result, handleBtnClick, handleRadioChange, handleInputChange, query}}>
+    <FilterContext.Provider value={{result, handleBtnClick, handleRadioChange, handleInputChange, query, sidebarOpen, setSidebarOpen}}>
       {children}
     </FilterContext.Provider>
   )

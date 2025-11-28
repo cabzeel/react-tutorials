@@ -1,13 +1,20 @@
 import React, { useContext } from 'react';
 import './Nav.css';
-import { FiHeart } from 'react-icons/fi';
+import { FiHeart, FiMenu } from 'react-icons/fi';
 import { AiOutlineShoppingCart, AiOutlineUserAdd } from 'react-icons/ai';
-import { FilterContext } from '../context/FilterContext';
+import { FilterContext, } from '../context/FilterContext';
+import { useMediaQuery } from 'react-responsive';
 
 const Nav = () => {
-  const { query, handleInputChange } = useContext(FilterContext)
+  const { query, handleInputChange, sidebarOpen, setSidebarOpen } = useContext(FilterContext);
+  const isMobile = useMediaQuery({query: '(max-width: 768px)'});
   return (
     <nav>
+    {isMobile && (
+      <div className="sidebar-toggle">
+        <FiMenu className='open-icon' title='filters' onClick={() =>setSidebarOpen(true)} />
+      </div>
+    )}
       <div className="nav-container">
         <input
           type="text"

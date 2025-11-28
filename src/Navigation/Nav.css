@@ -4,8 +4,12 @@ nav {
   align-items: center;
   justify-content: space-around;
   padding: 20px;
+  position: fixed;
+  top: 0;
+  left: 20rem;
+  right: 0;
   z-index: 999;
-  margin: 2rem;
+  background-color: #fff;
 }
 
 input {
@@ -22,7 +26,29 @@ input {
 .nav-icons {
   width: 1.5rem;
   height: 1.5rem;
-  margin-left: 1rem;
   color: #181717;
+  margin-left: 1rem;
 }
 
+@media screen and (max-width: 768px) {
+  nav {
+    justify-content: space-between;
+    left: .5rem;
+    align-items: center;
+  }
+
+  .sidebar-toggle {
+    margin-right: 10px;
+  }
+
+  .nav-icons {
+    margin-left: .8rem;
+  }
+
+  .open-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: #181717;
+    cursor: pointer;
+  }
+}

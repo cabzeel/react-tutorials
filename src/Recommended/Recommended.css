@@ -1,17 +1,27 @@
+.recommended {
+  position: fixed;
+  top: 10%;
+  background-color: #fff;
+  z-index: 888;
+  left: 20rem;
+  padding-top: 20px;
+  width: 100%;
+}
+
 .recommended-flex {
   display: flex;
-  margin-left: 20rem;
+  
 }
 
 .recommended-title {
-  margin: 20px 0 20px 20rem;
+  margin: 20px 0 20px 0;
   font-size: 20px;
 }
 
-/* @media screen and (max-width: 768px) {
-  .recommended-flex, .recommended-title {
-    margin-left: 10px;
+@media screen and (max-width: 768px) {
+  .recommended {
+    left: 2rem;
     text-align: center;
     justify-content: center;
   }
-} */
+}
